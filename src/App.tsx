@@ -5,7 +5,7 @@ import { BookingsPanel } from './components/BookingsPanel'
 import { CustomersPanel } from './components/CustomersPanel'
 import { ServicesPanel } from './components/ServicesPanel'
 import { Button } from './components/ui'
-import { api, API_BASE, getToken, setToken } from './lib/api'
+import { api, API_BASE, DOCS_URL, getToken, setToken } from './lib/api'
 import type { AuthUser, Booking, Customer, Service } from './types'
 
 export default function App() {
@@ -61,16 +61,26 @@ export default function App() {
             </h1>
             <p className="text-xs text-zinc-400">{API_BASE}</p>
           </div>
-          {user && (
-            <div className="flex items-center gap-3 text-sm">
-              <span className="text-zinc-500">
-                {user.email} · <span className="font-medium">{user.role}</span>
-              </span>
-              <Button variant="ghost" onClick={logout}>
-                Log out
-              </Button>
-            </div>
-          )}
+          <div className="flex items-center gap-3 text-sm">
+            <a
+              href={DOCS_URL}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-1 rounded-lg bg-zinc-900 px-3 py-2 font-medium text-white transition hover:bg-zinc-700"
+            >
+              API Docs <span aria-hidden>↗</span>
+            </a>
+            {user && (
+              <>
+                <span className="hidden text-zinc-500 sm:inline">
+                  {user.email} · <span className="font-medium">{user.role}</span>
+                </span>
+                <Button variant="ghost" onClick={logout}>
+                  Log out
+                </Button>
+              </>
+            )}
+          </div>
         </div>
       </header>
 

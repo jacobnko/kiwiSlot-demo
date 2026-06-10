@@ -11,6 +11,9 @@ import type {
 export const API_BASE =
   import.meta.env.VITE_API_BASE ?? 'https://kiwislot.jacobko.app/api/v1'
 
+// Swagger UI lives at /api/docs on the same host (not under the /api/v1 prefix).
+export const DOCS_URL = API_BASE.replace(/\/api\/v1\/?$/, '/api/docs')
+
 const TOKEN_KEY = 'kiwi_token'
 let token: string | null = localStorage.getItem(TOKEN_KEY)
 
